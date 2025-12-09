@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Screen-Free Challenge — Demo (HTML)</title>
+<style>
+  :root{--bg:#0b1220;--card:#081427;--accent:#06b6d4;--muted:#9aa4b2;--glass:rgba(255,255,255,0.03);color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#041026 0%,#071226 100%);color:#e6eef6;padding:24px}
+  .app{max-width:1100px;margin:0 auto}
+  header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,#06b6d4,#3b82f6);display:flex;align-items:center;justify-content:center;font-weight:900}
+  nav{margin-left:auto;display:flex;gap:8px}
+  nav button{background:transparent;border:1px solid var(--glass);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+  nav button.active{background:linear-gradient(90deg,#06b6d4,#3b82f6);color:#021}
+  .grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));padding:16px;border-radius:12px;border:1px solid var(--glass);box-shadow:0 10px 30px rgba(0,0,0,0.4)}
+  .muted{color:var(--muted);font-size:0.95rem}
+  .challenges{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .challenge{padding:12px;border-radius:10px;background:#031226;border:1px solid rgba(255,255,255,0.03)}
+  .badge{background:rgba(255,255,255,0.04);padding:6px 8px;border-radius:999px;font-weight:700;color:var(--muted)}
+  .cta{display:inline-block;padding:8px 10px;border-radius:10px;background:var(--accent);color:#021;font-weight:700;text-decoration:none}
+  .avatar{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#ef9a9a,#f48fb1);display:flex;align-items:center;justify-content:center;font-weight:800}
+  .hidden{display:none}
+  .leader{display:flex;justify-content:space-between;padding:8px;border-radius:8px;background:rgba(255,255,255,0.02);margin-bottom:6px}
+  input,select{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:#041227;color:inherit;width:100%}
+  .small{font-size:0.9rem}
+  footer{margin-top:20px;text-align:center;color:var(--muted);font-size:0.9rem}
+  @media (max-width:880px){ .grid{grid-template-columns:1fr} .challenges{grid-template-columns:1fr} nav{display:none} }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="mark">SF</div>
+        <div>
+          <h1 style="margin:0">Screen-Free Challenge</h1>
+          <div class="muted">Prototype — local demo (no server)</div>
+        </div>
+      </div>
+
+      <nav aria-label="main-nav">
+        <button id="navHome" class="active">Home</button>
+        <button id="navChallenges">Challenges</button>
+        <button id="navTeams">Teams</button>
+        <button id="navProfile">My Profile</button>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <main>
+        <!-- HOME -->
+        <section id="homeView" class="card">
+          <h2 style="margin-top:0">Welcome to the Screen-Free Challenge</h2>
+          <p class="muted">Choose a challenge, invite family or classmates, and earn badges for consistent screen reduction.</p>
+          <div style="height:12px"></div>
+          <div class="section-title" style="display:flex;justify-content:space-between;align-items:center">
+            <h3 style="margin:0">Featured challenges</h3>
+            <div class="badge">Popular</div>
+          </div>
+
+          <div id="featured" class="challenges" style="margin-top:12px"></div>
+
+          <div style="height:12px"></div>
+          <div class="muted">Tip: Start with a 7-day family challenge for a high success rate.</div>
+        </section>
+
+        <!-- ALL CHALLENGES -->
+        <section id="challengesView" class="card hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3 style="margin:0">All Challenges</h3>
+            <div class="muted small">Filter by length / audience</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;margin-bottom:12px">
+            <select id="filterLength" style="width:150px">
+              <option value="any">Any length</option>
+              <option value="7">7 days</option>
+              <option value="14">14 days</option>
+              <option value="30">30 days</option>
+            </select>
+            <select id="filterAudience" style="width:150px">
+              <option value="all">All audiences</option>
+              <option value="kids">Kids</option>
+              <option value="family">Family</option>
+              <option value="school">School</option>
+            </select>
+            <div style="flex:1"></div>
+            <button id="newChallengeBtn" class="cta">Create challenge</button>
+          </div>
+
+          <div id="allChallenges" class="challenges"></div>
+        </section>
+
+        <!-- TEAMS -->
+        <section id="teamsView" class="card hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3 style="margin:0">Teams / Families</h3>
+            <div class="muted small">Create a team, invite members (local demo)</div>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:12px">
+            <div style="flex:1">
+              <h4 style="margin:0 0 8px 0">My teams</h4>
+              <div id="myTeams"></div>
+            </div>
+
+            <div style="width:320px">
+              <h4 style="margin:0 0 8px 0">Create a team</h4>
+              <input id="teamName" placeholder="Team name" />
+              <div style="height:8px"></div>
+              <button id="createTeam" class="cta">Create</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profileView" class="card hidden">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="avatar" id="profileAvatar">U</div>
+            <div>
+              <div id="profileName" style="font-weight:800">Guest</div>
+              <div class="muted small" id="profileEmail">Not signed in</div>
+            </div>
+            <div style="flex:1"></div>
+            <div>
+              <button id="signInBtn" class="cta">Sign in</button>
+              <button id="signOutBtn" class="hidden small">Sign out</button>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+          <h4 style="margin:0">Badges</h4>
+          <div id="badges" style="display:flex;gap:8px;margin-top:8px"></div>
+
+          <div style="height:12px"></div>
+          <h4 style="margin:0">Joined challenges</h4>
+          <div id="joinedList" class="muted small" style="margin-top:8px">No joined challenges yet.</div>
+        </section>
+      </main>
+
+      <aside>
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:56px"><img alt="" src="" id="logoPlaceholder" style="width:56px;display:none"></div>
+            <div>
+              <div style="font-weight:800" id="sidebarName">Guest</div>
+              <div class="muted small" id="sidebarInfo">Sign in to save progress</div>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="leaderboard">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong>Leaderboard</strong>
+              <a href="#" id="viewLeaderboard" class="muted small">See all</a>
+            </div>
+            <div id="leaders" style="margin-top:8px"></div>
+          </div>
+
+          <div style="height:12px"></div>
+          <div class="muted small">Export/import session (JSON)</div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button id="exportBtn" class="small">Export</button>
+            <button id="importBtn" class="small">Import</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="muted">Local demo using <strong>localStorage</strong> — not a backend. Good for user testing & prototyping.</footer>
+  </div>
+
+<script>
+/*
+  Single-file Screen-Free Challenge demo (localStorage-based)
+  - Supports simple sign-in (username), challenges list, join, teams, profile and leaderboard.
+  - Data stored in localStorage under keys prefixed with "sf_".
+*/
+
+// Local storage helpers
+const KEY = {
+  USERS: 'sf_users',            // map of userId -> user object
+  CURRENT: 'sf_currentUser',    // current userId
+  CHALLENGES: 'sf_challenges',  // array of challenge objects
+  PARTICIPANTS: 'sf_participants', // array of {id, challengeId, userId, joinedAt, points, progress}
+  TEAMS: 'sf_teams'             // array of team objects
+};
+
+function read(key){ try { return JSON.parse(localStorage.getItem(key) || 'null') } catch(e){ return null } }
+function write(key,val){ localStorage.setItem(key, JSON.stringify(val)); }
+function ensureDefaults(){
+  if(!read(KEY.CHALLENGES)){
+    const sample = [
+      { id:'7f', title:'7-day Family Reset', description:'Reduce evening screen time by 50% for 7 days.', lengthDays:7, points:100, audience:'family'},
+      { id:'14m', title:'14-day Mindful Mornings', description:'No screens for first 60 minutes after waking.', lengthDays:14, points:180, audience:'all'},
+      { id:'30s', title:'30-day Study Focus', description:'Focused study blocks; phone in another room.', lengthDays:30, points:400, audience:'school'},
+      { id:'wkend', title:'Weekend Nature Quest', description:'Two screen-free weekend days with outdoor activities.', lengthDays:2, points:40, audience:'family'}
+    ];
+    write(KEY.CHALLENGES, sample);
+  }
+  if(!read(KEY.USERS)){
+    // create a sample demo user
+    const demoUsers = {
+      demo: { id:'demo', name:'Demo User', email:'demo@example.com' }
+    };
+    write(KEY.USERS, demoUsers);
+  }
+  if(!read(KEY.PARTICIPANTS)) write(KEY.PARTICIPANTS, []);
+  if(!read(KEY.TEAMS)) write(KEY.TEAMS, []);
+  if(!read(KEY.CURRENT)) localStorage.setItem(KEY.CURRENT, 'demo');
+}
+ensureDefaults();
+
+// UI refs
+const navHome = document.getElementById('navHome'), navChallenges = document.getElementById('navChallenges'),
+      navTeams = document.getElementById('navTeams'), navProfile = document.getElementById('navProfile');
+
+const homeView = document.getElementById('homeView'), challengesView = document.getElementById('challengesView'),
+      teamsView = document.getElementById('teamsView'), profileView = document.getElementById('profileView');
+
+const featuredEl = document.getElementById('featured'), allChallengesEl = document.getElementById('allChallenges'),
+      filterLength = document.getElementById('filterLength'), filterAudience = document.getElementById('filterAudience'),
+      myTeamsEl = document.getElementById('myTeams'), createTeamBtn = document.getElementById('createTeam'), teamNameInput = document.getElementById('teamName'),
+      profileName = document.getElementById('profileName'), profileEmail = document.getElementById('profileEmail'), profileAvatar = document.getElementById('profileAvatar'),
+      badgesEl = document.getElementById('badges'), joinedList = document.getElementById('joinedList'),
+      sidebarName = document.getElementById('sidebarName'), sidebarInfo = document.getElementById('sidebarInfo'),
+      leadersEl = document.getElementById('leaders'), viewLeaderboard = document.getElementById('viewLeaderboard'),
+      exportBtn = document.getElementById('exportBtn'), importBtn = document.getElementById('importBtn'),
+      signInBtn = document.getElementById('signInBtn'), signOutBtn = document.getElementById('signOutBtn'),
+      newChallengeBtn = document.getElementById('newChallengeBtn');
+
+// Navigation
+function show(view){
+  [homeView,challengesView,teamsView,profileView].forEach(v=>v.classList.add('hidden'));
+  [navHome,navChallenges,navTeams,navProfile].forEach(b=>b.classList.remove('active'));
+  if(view==='home'){ homeView.classList.remove('hidden'); navHome.classList.add('active'); }
+  if(view==='challenges'){ challengesView.classList.remove('hidden'); navChallenges.classList.add('active'); }
+  if(view==='teams'){ teamsView.classList.remove('hidden'); navTeams.classList.add('active'); }
+  if(view==='profile'){ profileView.classList.remove('hidden'); navProfile.classList.add('active'); }
+  refreshUI();
+}
+navHome.onclick=()=>show('home'); navChallenges.onclick=()=>show('challenges'); navTeams.onclick=()=>show('teams'); navProfile.onclick=()=>show('profile');
+
+// Data helpers
+function getCurrentUserId(){ return localStorage.getItem(KEY.CURRENT); }
+function setCurrentUserId(id){ localStorage.setItem(KEY.CURRENT, id); refreshUI(); }
+function getUsers(){ return read(KEY.USERS) || {}; }
+function saveUsers(u){ write(KEY.USERS, u); }
+function getChallenges(){ return read(KEY.CHALLENGES) || []; }
+function saveChallenges(arr){ write(KEY.CHALLENGES, arr); }
+function getParticipants(){ return read(KEY.PARTICIPANTS) || []; }
+function saveParticipants(a){ write(KEY.PARTICIPANTS, a); }
+function getTeams(){ return read(KEY.TEAMS) || []; }
+function saveTeams(a){ write(KEY.TEAMS, a); }
+
+// Render functions
+function renderFeatured(){
+  const items = getChallenges().slice(0,2);
+  featuredEl.innerHTML = '';
+  items.forEach(ch => {
+    const card = document.createElement('div'); card.className='challenge';
+    card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <strong>${escapeHtml(ch.title)}</strong><div class="badge">${ch.lengthDays}d</div></div>
+      <div class="muted small">${escapeHtml(ch.description)}</div>
+      <div style="height:10px"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><div class="muted small">${ch.audience}</div><a class="cta" href="#" data-id="${ch.id}">Join · ${ch.points} pts</a></div>`;
+    featuredEl.appendChild(card);
+  });
+}
+
+function renderAll(){
+  const len = filterLength.value, aud = filterAudience.value;
+  let items = getChallenges().slice();
+  if(len!=='any') items = items.filter(i => String(i.lengthDays) === len);
+  if(aud!=='all') items = items.filter(i => i.audience===aud);
+  allChallengesEl.innerHTML = '';
+  items.forEach(ch => {
+    const card = document.createElement('div'); card.className='challenge';
+    card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <strong>${escapeHtml(ch.title)}</strong><div class="badge">${ch.lengthDays}d</div></div>
+      <div class="muted small">${escapeHtml(ch.description)}</div>
+      <div style="height:10px"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><div class="muted small">${ch.audience}</div><a class="cta" href="#" data-id="${ch.id}">Join · ${ch.points} pts</a></div>`;
+    allChallengesEl.appendChild(card);
+  });
+}
+
+function renderLeaderboard(topN=5){
+  const parts = getParticipants();
+  // aggregate points per user
+  const map = {};
+  parts.forEach(p => { map[p.userId] = (map[p.userId] || 0) + (p.points || 0); });
+  const users = getUsers();
+  const arr = Object.keys(map).map(uid => ({ id: uid, points: map[uid], name: users[uid]?.name || uid }));
+  arr.sort((a,b)=>b.points-a.points);
+  leadersEl.innerHTML = '';
+  arr.slice(0, topN).forEach((u,idx)=>{
+    const el = document.createElement('div'); el.className='leader';
+    el.innerHTML = `<div>${idx+1}. ${escapeHtml(u.name)}</div><div>${u.points} pts</div>`;
+    leadersEl.appendChild(el);
+  });
+  // fallback if empty
+  if(arr.length===0){ leadersEl.innerHTML = '<div class="muted small">No leaderboard data yet.</div>'; }
+}
+
+function renderTeams(){
+  const teams = getTeams();
+  myTeamsEl.innerHTML = '';
+  const current = getCurrentUserId();
+  const my = teams.filter(t => (t.members||[]).includes(current));
+  my.forEach(t=>{
+    const el = document.createElement('div'); el.className='challenge';
+    el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><strong>${escapeHtml(t.name)}</strong><div class="muted small">${(t.members||[]).length} members</div></div>
+      <div class="muted small">Progress: ${t.progress||0}% · Streak: ${t.streak||0}d</div>
+      <div style="height:8px"></div>
+      <div style="display:flex;gap:8px"><a href="#" class="cta" data-team="${t.id}" data-action="open">Open</a><a href="#" class="small" data-team="${t.id}" data-action="leave">Leave</a></div>`;
+    myTeamsEl.appendChild(el);
+  });
+  if(my.length===0) myTeamsEl.innerHTML = '<div class="muted small">You are not in any team.</div>';
+}
+
+function renderProfile(){
+  const uid = getCurrentUserId();
+  const users = getUsers();
+  const user = users[uid];
+  if(user){
+    profileName.textContent = user.name;
+    profileEmail.textContent = user.email || '';
+    profileAvatar.textContent = user.name ? user.name.slice(0,1).toUpperCase() : 'U';
+    sidebarName.textContent = user.name;
+    sidebarInfo.textContent = user.email || 'Local demo user';
+    signInBtn.classList.add('hidden');
+    signOutBtn.classList.remove('hidden');
+    // badges: simple heuristics
+    const parts = getParticipants().filter(p => p.userId===uid);
+    badgesEl.innerHTML = '';
+    if(parts.length>=1) addBadge('Joined 1+ challenge');
+    if(parts.length>=3) addBadge('Active participant (3+)');
+    if(parts.some(p=>p.points>=100)) addBadge('100+ points earner');
+    // joined list
+    if(parts.length===0) joinedList.textContent = 'No joined challenges yet.';
+    else {
+      const challenges = getChallenges();
+      joinedList.innerHTML = '';
+      parts.forEach(p=>{
+        const ch = challenges.find(c=>c.id===p.challengeId);
+        const row = document.createElement('div');
+        row.innerHTML = `${escapeHtml(ch?.title || p.challengeId)} — Points: ${p.points || 0} · Joined: ${new Date(p.joinedAt).toLocaleDateString()}`;
+        joinedList.appendChild(row);
+      });
+    }
+  } else {
+    profileName.textContent = 'Guest';
+    profileEmail.textContent = 'Not signed in';
+    profileAvatar.textContent = 'G';
+    sidebarName.textContent = 'Guest';
+    sidebarInfo.textContent = 'Sign in to save progress';
+    signInBtn.classList.remove('hidden');
+    signOutBtn.classList.add('hidden');
+    badgesEl.innerHTML = '';
+    joinedList.textContent = 'No joined challenges yet.';
+  }
+}
+
+function addBadge(text){
+  const b = document.createElement('div'); b.className='challenge'; b.style.padding='6px 10px';
+  b.textContent = text;
+  badgesEl.appendChild(b);
+}
+
+// helpers
+function escapeHtml(s){ if(!s) return ''; return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+// user actions
+function joinChallenge(chId){
+  const uid = getCurrentUserId();
+  if(!uid){ alert('Sign in to join a challenge.'); return; }
+  const parts = getParticipants();
+  const exists = parts.find(p => p.challengeId===chId && p.userId===uid);
+  if(exists){ alert('You already joined this challenge.'); return; }
+  const newP = { id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2,8), challengeId: chId, userId: uid, joinedAt: Date.now(), points: 0, progress: 0 };
+  parts.push(newP); saveParticipants(parts);
+  alert('Joined challenge — good luck!');
+  refreshUI();
+}
+
+// simple "complete day" action that grants points for demo (could be used by participants)
+function awardPointsToParticipant(participantId, pts){
+  const parts = getParticipants();
+  const p = parts.find(x=>x.id===participantId);
+  if(!p) return;
+  p.points = (p.points||0) + pts;
+  p.progress = Math.min(100, (p.progress||0) + Math.round(pts/ (p.points==0?1: p.points) * 10));
+  saveParticipants(parts);
+  refreshUI();
+}
+
+// create new challenge (local)
+newChallengeBtn.addEventListener('click', ()=>{
+  const title = prompt('Challenge title (e.g., "7-day family reset")');
+  if(!title) return;
+  const desc = prompt('Short description') || '';
+  const len = Number(prompt('Length in days', '7') || 7);
+  const pts = Number(prompt('Points reward', '100') || 100);
+  const aud = prompt('Audience (kids/family/school/all)', 'all') || 'all';
+  const ch = { id: 'ch_'+Date.now(), title, description: desc, lengthDays:len, points:pts, audience:aud };
+  const arr = getChallenges(); arr.push(ch); saveChallenges(arr);
+  renderAll(); renderFeatured(); alert('Challenge created (local demo).');
+});
+
+// create team
+createTeamBtn.addEventListener('click', ()=>{
+  const name = teamNameInput.value.trim();
+  if(!name){ alert('Enter a team name'); return; }
+  const teams = getTeams();
+  const id = 't_' + Date.now();
+  const uid = getCurrentUserId();
+  teams.push({ id, name, members: [uid], createdAt: Date.now(), progress:0, streak:0 });
+  saveTeams(teams);
+  teamNameInput.value = '';
+  renderTeams();
+  alert('Team created.');
+});
+
+// sign in flow (very simple local "accounts")
+signInBtn.addEventListener('click', ()=>{
+  const users = getUsers();
+  const email = prompt('Enter your name or email (this demo stores locally):', 'User ' + Math.floor(Math.random()*1000));
+  if(!email) return;
+  // create user id
+  const id = 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2,6);
+  users[id] = { id, name: email, email };
+  saveUsers(users);
+  setCurrentUserId(id);
+  alert('Signed in as ' + email);
+});
+
+// sign out
+signOutBtn.addEventListener('click', ()=>{ if(!confirm('Sign out?')) return; setCurrentUserId('demo'); alert('Signed out'); });
+
+// clicking join buttons (delegated)
+document.addEventListener('click', (e)=>{
+  const a = e.target.closest('a[data-id]');
+  if(a){ e.preventDefault(); joinChallenge(a.dataset.id); return; }
+  const teamBtn = e.target.closest('a[data-team]');
+  if(teamBtn){
+    e.preventDefault();
+    const teamId = teamBtn.dataset.team; const action = teamBtn.dataset.action;
+    if(action==='open') openTeam(teamId);
+    if(action==='leave') leaveTeam(teamId);
+  }
+});
+
+// team actions
+function openTeam(teamId){
+  const teams = getTeams(); const t = teams.find(x=>x.id===teamId);
+  if(!t){ alert('Team not found'); return; }
+  alert('Team: ' + t.name + '\\nMembers: ' + (t.members||[]).map(m => getUsers()[m]?.name || m).join(', '));
+}
+function leaveTeam(teamId){
+  const uid = getCurrentUserId();
+  if(!confirm('Leave team?')) return;
+  const teams = getTeams(); const t = teams.find(x=>x.id===teamId);
+  if(!t) return;
+  t.members = (t.members||[]).filter(m=>m!==uid);
+  saveTeams(teams);
+  renderTeams();
+  alert('Left team.');
+}
+
+// export / import
+exportBtn.addEventListener('click', ()=>{
+  const payload = { users: getUsers(), challenges: getChallenges(), participants: getParticipants(), teams: getTeams(), current: getCurrentUserId() };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'screenfree-export.json'; document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+});
+importBtn.addEventListener('click', ()=>{
+  const raw = prompt('Paste exported JSON here (or cancel)');
+  if(!raw) return;
+  try{
+    const obj = JSON.parse(raw);
+    if(obj.users) { write(KEY.USERS, obj.users); }
+    if(obj.challenges) { write(KEY.CHALLENGES, obj.challenges); }
+    if(obj.participants) { write(KEY.PARTICIPANTS, obj.participants); }
+    if(obj.teams) { write(KEY.TEAMS, obj.teams); }
+    if(obj.current) localStorage.setItem(KEY.CURRENT, obj.current);
+    alert('Import complete.');
+    refreshUI();
+  }catch(e){
+    alert('Import failed: ' + e.message);
+  }
+});
+
+// utility to refresh all visible UI
+function refreshUI(){
+  renderFeatured();
+  renderAll();
+  renderLeaderboard();
+  renderTeams();
+  renderProfile();
+}
+
+// small helper to seed some sample participant points (for demo)
+function seedSampleParticipants(){
+  const parts = getParticipants();
+  if(parts.length===0){
+    const challenges = getChallenges();
+    const users = getUsers();
+    const uids = Object.keys(users);
+    if(uids.length>0){
+      // give demo user one join
+      parts.push({ id:'p_demo_ch1', challengeId:challenges[0].id, userId: uids[0], joinedAt: Date.now(), points: 120, progress: 60 });
+      saveParticipants(parts);
+    }
+  }
+}
+seedSampleParticipants();
+refreshUI();
+
+// small helpers for leaderboard & interactions
+viewLeaderboard.addEventListener('click', (e)=>{ e.preventDefault(); show('challenges'); alert('Leaderboard displays in the sidebar — export to see full data.'); });
+
+// helper to escape prompt injection
+function safePrompt(label, fallback=''){ try { return window.prompt(label, fallback); } catch(e){ return null; } }
+
+// helper to leave keyboard listeners etc. nothing special here
+
+// initial view
+show('home');
+
+</script>
+</body>
+</html>
+
